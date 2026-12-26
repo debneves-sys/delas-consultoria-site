@@ -1,0 +1,10 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>delas consultoria</title>
+<script>
+var path = location.pathname.replace(/^\/+|\/+$/g,'');
+if (path && path.indexOf('/') === -1 && path !== 'anamnese') {
+  location.replace('/#ref=' + encodeURIComponent(path.toLowerCase()));
+} else {
+  location.replace('/');
+}
+</script></head><body></body></html>
