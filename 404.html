@@ -3,7 +3,8 @@
 <script>
 var path = location.pathname.replace(/^\/+|\/+$/g,'');
 if (path && path.indexOf('/') === -1 && path !== 'anamnese') {
-  location.replace('/#ref=' + encodeURIComponent(path.toLowerCase()));
+  location.replace('/#ref=' + encodeURIComponent(path.toLowerCase()) +
+    '&origem=' + encodeURIComponent('/' + path.toLowerCase()));
 } else {
   location.replace('/');
 }

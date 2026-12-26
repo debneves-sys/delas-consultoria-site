@@ -1027,6 +1027,46 @@
       }
 
       var AMBASSADOR = detectAmbassador();
+
+      /* Contador de cliques por embaixadora: registra só o nome da
+         embaixadora, data/hora e página, sem dado pessoal da visitante.
+         Uma contagem por sessão e por embaixadora, pra atualizar a
+         página não inflar o número. */
+      var CLICK_FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSd8qqYP4fqC1mQDMVuIDARJjaVap3dKDEcltU4KaFYSPZGi8w/formResponse";
+      var CLICK_FIELDS = {
+        ambassador: "entry.1142077438",
+        when: "entry.1849412415",
+        page: "entry.1961874934"
+      };
+      function clickPage() {
+        try {
+          var frag = (window.location.hash || "").replace(/^#/, "");
+          var origin = new URLSearchParams(frag).get("origem");
+          if (origin) return origin.slice(0, 80);
+        } catch (e) { /* usa o caminho atual */ }
+        return window.location.pathname || "/";
+      }
+      function registerAmbassadorClick(name) {
+        if (!name) return;
+        try {
+          var key = "delas-clique-" + name.toLowerCase();
+          if (window.sessionStorage && sessionStorage.getItem(key)) return;
+          if (window.sessionStorage) sessionStorage.setItem(key, "1");
+        } catch (e) { /* sem sessionStorage, registra mesmo assim */ }
+        var body = new URLSearchParams();
+        body.append(CLICK_FIELDS.ambassador, name);
+        body.append(CLICK_FIELDS.when, new Date().toISOString());
+        body.append(CLICK_FIELDS.page, clickPage());
+        try {
+          fetch(CLICK_FORM_URL, {
+            method: "POST",
+            mode: "no-cors",
+            keepalive: true,
+            body: body
+          }).catch(function () { /* nunca bloqueia a página */ });
+        } catch (e) { /* nunca bloqueia a página */ }
+      }
+      registerAmbassadorClick(AMBASSADOR);
       var indicationInput = null;
       var indicationEdited = false;
       function effectiveAmbassador() {
@@ -1053,9 +1093,10 @@
       }
       window.addEventListener("hashchange", function () {
         var found = detectAmbassador();
-        if (found) {
+        if (found && found !== AMBASSADOR) {
           AMBASSADOR = found;
           indicationEdited = false;
+          registerAmbassadorClick(AMBASSADOR);
         }
         refreshReferralUI();
       });
