@@ -1,0 +1,19 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>guia gratuito das 4 fases · Delas Consultoria</title>
+<style>body{margin:0;font-family:Georgia,serif;background:#fff;color:#2d3e4f}.wrap{max-width:560px;margin:auto;padding:48px 24px;text-align:center}h1{font-weight:400;color:#2f5b86;font-size:42px;line-height:1.15}h1 em{color:#7ea6cd}p{font-size:19px;line-height:1.6}input{width:100%;box-sizing:border-box;padding:16px;margin:10px 0;border:1px solid #b9d2e8;border-radius:14px;font-size:17px}button,a.btn{display:block;width:100%;box-sizing:border-box;padding:17px;border:0;border-radius:999px;background:#7ea6cd;color:#fff;font-size:18px;text-decoration:none;cursor:pointer}#download{display:none;background:#2f5b86}.small{font-size:14px;color:#6b7f92}</style></head>
+<body><main class="wrap"><p style="color:#7ea6cd">delas consultoria</p><h1>seu ciclo tem <em>4 fases</em></h1>
+<p>baixe o guia gratuito pra entender como o seu corpo muda ao longo do mês e como ajustar o treino sem se culpar.</p>
+<form id="f"><input id="nome" placeholder="seu nome" required autocomplete="name"><input id="whats" placeholder="seu WhatsApp com DDD" required inputmode="tel" autocomplete="tel">
+<button type="submit">quero baixar o guia</button></form>
+<a class="btn" id="download" href="delas-guia-4-fases.pdf" download>baixar o guia agora</a>
+<p class="small">ao enviar, você autoriza a Delas a te chamar no WhatsApp sobre o guia e a consultoria.</p>
+<p><a href="../">conhecer a Delas</a></p></main>
+<script>
+document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();
+var nome=document.getElementById('nome').value.trim(), whats=document.getElementById('whats').value.trim();
+var data=new FormData();
+data.append('entry.210793482',nome);data.append('entry.1503499412',whats);
+data.append('entry.1817802324','guia gratuito');data.append('entry.351168693','0');data.append('entry.1107504037','guia');
+fetch('https://docs.google.com/forms/d/e/1FAIpQLSchergT_IkVFXpRPOLXIbYwCQUcJyKyHA13eHJR_jEBN3TdnA/formResponse',{method:'POST',mode:'no-cors',body:data}).catch(function(){});
+this.style.display='none';document.getElementById('download').style.display='block';});
+</script></body></html>
