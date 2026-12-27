@@ -1,0 +1,49 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light">
+<title>quiz rápido · Delas Consultoria</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,400&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+<style>:root{--text:#2e5a8a;--dim:#6d8cae;--accent:#92a8d1;--deep:#3f6ea5;--soft:#eaf1f9;--border:#e2ecf5}*{box-sizing:border-box}body{margin:0;background:#fff;color:var(--text);font-family:Manrope,system-ui,sans-serif}.wrap{max-width:560px;margin:auto;padding:44px 24px 64px;text-align:center}.brand{letter-spacing:.08em;color:var(--dim);font-size:13px}h1,h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:300;line-height:1.15}h1{font-size:44px;margin:18px 0 10px}h1 em,h2 em{color:var(--deep)}p{line-height:1.65;color:var(--dim)}.bar{height:6px;background:var(--soft);border-radius:99px;overflow:hidden;margin:28px 0}.bar i{display:block;height:100%;width:20%;background:var(--accent);transition:.3s}.step{display:none}.step.on{display:block}h2{font-size:34px;margin:8px 0 22px}.opt{display:block;width:100%;padding:16px;margin:10px 0;border:1px solid var(--border);border-radius:16px;background:#fff;color:var(--text);font:inherit;font-weight:600;cursor:pointer}.opt:hover,.opt.sel{background:var(--soft);border-color:var(--accent)}input{width:100%;padding:16px;margin:8px 0;border:1px solid var(--border);border-radius:14px;font:inherit}.btn{display:block;width:100%;padding:17px;margin-top:14px;border:0;border-radius:999px;background:var(--deep);color:#fff;font:inherit;font-weight:700;text-decoration:none;cursor:pointer}.ghost{background:#fff;color:var(--deep);border:1px solid var(--accent)}.small{font-size:13px}.price{font-family:"Cormorant Garamond",Georgia,serif;font-size:52px;color:var(--deep);line-height:1;margin:18px 0 4px}.card{background:var(--soft);border-radius:22px;padding:28px 22px;margin-top:24px}a{color:var(--deep)}</style></head>
+<body><main class="wrap"><div class="brand">delas consultoria</div>
+<section id="intro"><h1>qual plano combina <em>com você?</em></h1><p>são só 4 perguntinhas rápidas, sem compromisso.</p><button class="btn" onclick="go(1)">começar o quiz</button></section>
+<div class="bar" id="bar" hidden><i id="fill"></i></div>
+
+<section class="step" data-step="1"><p>1 de 4</p><h2>onde você <em>treina?</em></h2>
+<button class="opt" onclick="pick(this,'onde','academia')">na academia</button><button class="opt" onclick="pick(this,'onde','casa')">em casa</button><button class="opt" onclick="pick(this,'onde','os dois')">nos dois</button><button class="opt" onclick="pick(this,'onde','ainda não treino')">ainda não treino</button></section>
+
+<section class="step" data-step="2"><p>2 de 4</p><h2>como é sua <em>experiência?</em></h2>
+<button class="opt" onclick="pick(this,'experiencia','iniciante')">estou começando</button><button class="opt" onclick="pick(this,'experiencia','intermediária')">já treino há um tempo</button><button class="opt" onclick="pick(this,'experiencia','avançada')">treino há bastante tempo</button><button class="opt" onclick="pick(this,'experiencia','voltando')">estou voltando agora</button></section>
+
+<section class="step" data-step="3"><p>3 de 4</p><h2>quantos dias e <em>quanto tempo?</em></h2>
+<button class="opt" onclick="pick(this,'rotina','2 a 3 dias, até 40 minutos')">2 a 3 dias, até 40 minutos</button><button class="opt" onclick="pick(this,'rotina','3 a 4 dias, cerca de 1 hora')">3 a 4 dias, cerca de 1 hora</button><button class="opt" onclick="pick(this,'rotina','5 dias ou mais')">5 dias ou mais</button><button class="opt" onclick="pick(this,'rotina','minha rotina muda muito')">minha rotina muda muito</button></section>
+
+<section class="step" data-step="4"><p>4 de 4</p><h2>como seu ciclo <em>te afeta?</em></h2>
+<button class="opt" onclick="pick(this,'ciclo','cólica e cansaço')">cólica e cansaço me param</button><button class="opt" onclick="pick(this,'ciclo','TPM forte')">a TPM pesa bastante</button><button class="opt" onclick="pick(this,'ciclo','varia o rendimento')">meu rendimento varia muito</button><button class="opt" onclick="pick(this,'ciclo','pouco ou não sei')">pouco, ou ainda não percebi</button></section>
+
+<section class="step" data-step="5"><h2>quer receber seu <em>resultado?</em></h2><p>deixe seu nome e WhatsApp se quiser que a Delas te chame. é opcional, tá?</p>
+<input id="nome" placeholder="seu nome (opcional)" autocomplete="name"><input id="whats" placeholder="seu WhatsApp com DDD (opcional)" inputmode="tel" autocomplete="tel">
+<button class="btn" onclick="result(true)">ver meu resultado</button><button class="btn ghost" onclick="result(false)">ver sem deixar contato</button>
+<p class="small">ao deixar o contato, você autoriza a Delas a te chamar no WhatsApp sobre o quiz e a consultoria.</p></section>
+
+<section class="step" data-step="6"><p>seu resultado</p><h2>o plano que mais combina com você é o <em>semestral</em></h2>
+<div class="card"><p>6 meses de consultoria online</p><div class="price">R$700</div><p>menos de R$4 por dia</p></div>
+<p id="why"></p>
+<p>seis meses dão tempo de acompanhar vários ciclos, ajustar o treino fase a fase e enxergar sua evolução com calma. é também o menor valor por mês entre os planos.</p>
+<a class="btn" href="../#planos">ver planos e fazer meu cadastro</a>
+<p class="small">quer comparar? no site você também vê o bimestral de R$300 e o quadrimestral de R$550.</p>
+<p><a href="../guia/">baixar o guia gratuito das 4 fases</a></p></section>
+</main>
+<script>
+var answers={},current=0;
+function show(n){document.querySelectorAll('.step').forEach(function(s){s.classList.toggle('on',+s.dataset.step===n)});document.getElementById('bar').hidden=n<1||n>5;document.getElementById('fill').style.width=(Math.min(n,5)*20)+'%';window.scrollTo({top:0,behavior:'smooth'});}
+function go(n){document.getElementById('intro').style.display='none';show(n);}
+function pick(el,key,val){answers[key]=val;el.classList.add('sel');var n=+el.closest('.step').dataset.step;setTimeout(function(){show(n+1)},180);}
+function result(save){
+ var nome=document.getElementById('nome').value.trim(),whats=document.getElementById('whats').value.trim();
+ if(save&&(nome||whats)){
+  var resumo='quiz: '+answers.onde+' | '+answers.experiencia+' | '+answers.rotina+' | '+answers.ciclo+' | resultado semestral';
+  var data=new FormData();data.append('entry.210793482',nome||'sem nome');data.append('entry.1503499412',whats);data.append('entry.1817802324',resumo);data.append('entry.351168693','700');data.append('entry.1107504037','quiz');
+  fetch('https://docs.google.com/forms/d/e/1FAIpQLSchergT_IkVFXpRPOLXIbYwCQUcJyKyHA13eHJR_jEBN3TdnA/formResponse',{method:'POST',mode:'no-cors',body:data}).catch(function(){});
+ }
+ document.getElementById('why').textContent='pelo que você contou — treina '+answers.onde+', '+answers.experiencia+', '+answers.rotina+' e '+answers.ciclo+' — o acompanhamento mais longo faz mais sentido pra você.';
+ show(6);
+}
+</script></body></html>
