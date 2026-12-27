@@ -5,7 +5,7 @@
 <p>baixe o guia gratuito pra entender como o seu corpo muda ao longo do mês e como ajustar o treino sem se culpar.</p>
 <form id="f"><input id="nome" placeholder="seu nome" required autocomplete="name"><input id="whats" placeholder="seu WhatsApp com DDD" required inputmode="tel" autocomplete="tel">
 <button type="submit">quero baixar o guia</button></form>
-<a class="btn" id="download" href="delas-guia-4-fases.pdf" download>baixar o guia agora</a>
+<button class="btn" id="download">baixar o guia agora</button>
 <p class="small">ao enviar, você autoriza a Delas a te chamar no WhatsApp sobre o guia e a consultoria.</p>
 <p><a href="../">conhecer a Delas</a></p></main>
 <script>
@@ -15,5 +15,5 @@ var data=new FormData();
 data.append('entry.210793482',nome);data.append('entry.1503499412',whats);
 data.append('entry.1817802324','guia gratuito');data.append('entry.351168693','0');data.append('entry.1107504037','guia');
 fetch('https://docs.google.com/forms/d/e/1FAIpQLSchergT_IkVFXpRPOLXIbYwCQUcJyKyHA13eHJR_jEBN3TdnA/formResponse',{method:'POST',mode:'no-cors',body:data}).catch(function(){});
-this.style.display='none';document.getElementById('download').style.display='block';});
+this.style.display='none';var d=document.getElementById('download');d.style.display='block';d.onclick=async function(){d.textContent='preparando seu guia...';var parts=[];for(var i=0;i<12;i++){parts.push(await (await fetch('chunk'+String(i).padStart(2,'0')+'.txt')).text());}var bin=atob(parts.join(''));var bytes=new Uint8Array(bin.length);for(var j=0;j<bin.length;j++)bytes[j]=bin.charCodeAt(j);var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([bytes],{type:'application/pdf'}));a.download='delas-guia-4-fases.pdf';a.click();d.textContent='baixar o guia agora';};});
 </script></body></html>
