@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- versao 2026-12-26-2311 atualizada -->
+<!-- versao 2026-12-26-2312 cargas simples -->
 <html lang="pt-BR"><head>
 <meta charset="utf-8"/>
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"/>
@@ -55,7 +55,7 @@ textarea{min-height:6rem;resize:vertical}input:focus,textarea:focus{border-color
 <div class="q"><label for="ultima">Primeiro dia da última menstruação <span style="font-weight:400;color:var(--dim)">(se lembrar)</span></label><input id="ultima" type="date"/></div>
 <div class="q"><span class="lab">Quantos treinos você fez esta semana?</span><div class="chips" data-field="treinos"></div></div>
 <div class="q" id="motivo-wrap" hidden><label for="motivo">Quer contar o que aconteceu?</label><p class="hint">Sem culpa. Entender sua semana ajuda a ajustar o treino à sua vida real.</p><textarea id="motivo" placeholder="foi uma semana corrida, senti cansaço, tive cólica..."></textarea></div>
-<div class="q" id="esforco-wrap"><span class="lab">Como você percebeu o esforço nos treinos?</span><p class="hint">Pense na semana como um todo, sem precisar detalhar treino por treino.</p><div class="chips" data-field="esforco"></div><div class="scale-labels"><span>bem leve</span><span>muito pesado</span></div></div>
+<div class="q" id="cargas-wrap"><span class="lab">Em relação às cargas, como foi essa semana?</span><p class="hint">Sem precisar lembrar número por número. Pense na semana como um todo.</p><div class="chips" data-field="cargas"></div></div>
 <div class="q"><span class="lab">Sua disposição na semana</span><div class="chips" data-field="disposicao"></div><div class="scale-labels"><span>bem baixa</span><span>muito boa</span></div></div>
 <div class="q"><span class="lab">Cólica nesta semana</span><div class="chips" data-field="colica"></div><div class="scale-labels"><span>sem cólica</span><span>bem forte</span></div></div>
 <div class="q"><span class="lab">Como foi seu sono?</span><div class="chips" data-field="sono"></div><div class="scale-labels"><span>bem ruim</span><span>muito bom</span></div></div>
@@ -78,18 +78,18 @@ textarea{min-height:6rem;resize:vertical}input:focus,textarea:focus{border-color
 
 <script>
 var FORM_URL="https://docs.google.com/forms/d/e/1FAIpQLSfHmL8_Hdn7Ay8I4bgSU1b0ckulMltZO5sErLdfE3PgnJW7Ag/formResponse";
-var ENTRY={nome:"entry.1065020313",whatsapp:"entry.2070814197",semana:"entry.405800449",fase:"entry.1873534523",ultima:"entry.1359742320",treinos:"entry.203201720",motivo:"entry.255336310",esforco:"entry.1866445868",disposicao:"entry.1858781989",colica:"entry.1382820597",sono:"entry.959445780",sensacao:"entry.389347809",comoSentiu:"entry.608582098",dor:"entry.80653695",obs:"entry.728870436",consent:"entry.1973845132"};
-var OPTIONS={fase:["menstrual","folicular","ovulatória","lútea / TPM","não sei"],treinos:["não treinei","1 treino","2 treinos","3 treinos","4 treinos","5 treinos","6 ou mais"],esforco:["1","2","3","4","5","6","7","8","9","10"],disposicao:["1","2","3","4","5"],colica:["0","1","2","3","4","5","6","7","8","9","10"],sono:["1","2","3","4","5"]};
+var ENTRY={nome:"entry.1065020313",whatsapp:"entry.2070814197",semana:"entry.405800449",fase:"entry.1873534523",ultima:"entry.1359742320",treinos:"entry.203201720",motivo:"entry.255336310",cargas:"entry.1866445868",disposicao:"entry.1858781989",colica:"entry.1382820597",sono:"entry.959445780",sensacao:"entry.389347809",comoSentiu:"entry.608582098",dor:"entry.80653695",obs:"entry.728870436",consent:"entry.1973845132"};
+var OPTIONS={fase:["menstrual","folicular","ovulatória","lútea / TPM","não sei"],treinos:["não treinei","1 treino","2 treinos","3 treinos","4 treinos","5 treinos","6 ou mais"],cargas:["consegui fazer o proposto no treino","senti dificuldade","acho que consigo pegar mais","não treinei essa semana"],disposicao:["1","2","3","4","5"],colica:["0","1","2","3","4","5","6","7","8","9","10"],sono:["1","2","3","4","5"]};
 var chosen={};
 Object.keys(OPTIONS).forEach(function(field){
   var box=document.querySelector('[data-field="'+field+'"]');
   OPTIONS[field].forEach(function(opt){
-    var b=document.createElement("button");b.type="button";b.className="chip"+((field==="colica"||field==="disposicao"||field==="sono"||field==="esforco")?" scale":"");b.textContent=opt;b.setAttribute("aria-pressed","false");
+    var b=document.createElement("button");b.type="button";b.className="chip"+((field==="colica"||field==="disposicao"||field==="sono")?" scale":"");b.textContent=opt;b.setAttribute("aria-pressed","false");
     b.onclick=function(){chosen[field]=opt;box.querySelectorAll(".chip").forEach(function(c){c.setAttribute("aria-pressed",c===b?"true":"false")});if(field==="treinos")toggleTreino();};
     box.appendChild(b);
   });
 });
-function toggleTreino(){var none=chosen.treinos==="não treinei";document.getElementById("motivo-wrap").hidden=!none;document.getElementById("esforco-wrap").hidden=none;}
+function toggleTreino(){var none=chosen.treinos==="não treinei";document.getElementById("motivo-wrap").hidden=!none;}
 var consent=false;var consentBtn=document.getElementById("consent");
 consentBtn.onclick=function(){consent=!consent;consentBtn.setAttribute("aria-pressed",consent?"true":"false");};
 document.getElementById("semana").value=new Date().toISOString().slice(0,10);
@@ -109,7 +109,7 @@ document.getElementById("send").onclick=function(){
   data.append(ENTRY.nome,val("nome"));data.append(ENTRY.whatsapp,val("whatsapp"));data.append(ENTRY.semana,val("semana"));
   data.append(ENTRY.fase,chosen.fase||"");data.append(ENTRY.ultima,val("ultima"));data.append(ENTRY.treinos,chosen.treinos||"");
   data.append(ENTRY.motivo,chosen.treinos==="não treinei"?val("motivo"):"");
-  data.append(ENTRY.esforco,chosen.treinos==="não treinei"?"":(chosen.esforco||""));
+  data.append(ENTRY.cargas,chosen.cargas||"");
   data.append(ENTRY.disposicao,chosen.disposicao||"");data.append(ENTRY.colica,chosen.colica||"");data.append(ENTRY.sono,chosen.sono||"");
   data.append(ENTRY.sensacao,val("sensacao"));data.append(ENTRY.comoSentiu,val("comoSentiu"));data.append(ENTRY.dor,val("dor"));data.append(ENTRY.obs,val("obs"));
   data.append(ENTRY.consent,consent?"sim":"não");
